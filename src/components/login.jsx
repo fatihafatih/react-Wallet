@@ -1,8 +1,25 @@
 import Footer from "./footer.jsx";
 import Header from "./Header.jsx";
 import img from "../assets/e-Wallet6.gif";
+import { useState } from "react";
+import { finduserbymail } from "../database.js";
+function Login({ setIsLoggedIn, IsLoggedIn ,setUser  }) {
+  const [email,setEmail]=useState("");
+    const [password,setPassword]=useState("");
+  /*  const {setIsLoggedIn}=props;//islognegin  ne pas modifier pour cela faire set*/
 
-function Login() {
+const handleLogin=()=>{
+  const user=finduserbymail(email,password);
+  if(user){
+    setUser(user);
+    setIsLoggedIn(true);
+    console.log(IsLoggedIn);
+  }
+  else{
+        console.log(IsLoggedIn);
+
+  }
+}
   return (
     <>
       <Header />
@@ -16,14 +33,19 @@ function Login() {
 
             <form className="login-form">
               <div className="input-group">
-                <input type="email" placeholder="Adresse e-mail" required />
+                <input value={email} type="email"  onChange={(e)=>{
+                  setEmail(e.target.value)
+                }}
+                placeholder="Adresse e-mail" required />
               </div>
               <div className="input-group">
-                <input type="password" placeholder="Mot de passe" required />
+                <input value={password}   onChange={(e)=>{
+                  setPassword(e.target.value)
+                }} type="password" placeholder="Mot de passe" required />
                 <span className="toggle-password">👁</span>
               </div>
 
-              <button type="button" className="btn btn-primary">Se connecter</button>
+              <button type="button" className="btn btn-primary" onClick={handleLogin}>Se connecter</button>
             </form>
 
             <p style={{ marginTop: "15px", fontSize: "0.9rem" }}>
